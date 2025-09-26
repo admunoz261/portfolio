@@ -1,0 +1,40 @@
+.hero { position: relative; overflow: clip; padding: 6rem 1rem 4rem; min-height: 100svh; display: grid; align-items: center; }
+.bg-gradient { position: absolute; inset: -20%; background: radial-gradient(60% 60% at 50% 0%, #0ea5e9 0%, rgba(14,165,233,0) 50%), radial-gradient(40% 40% at 80% 0%, #6366f1 0%, rgba(99,102,241,0) 60%), linear-gradient(180deg, #050a18 0%, #0a0f1f 100%); filter: blur(40px); opacity: 0.5; pointer-events: none; z-index: 0; }
+.network { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.container { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; max-height: 920px; }
+.kicker { color: #93c5fd; margin-bottom: .25rem; }
+.title { font-size: clamp(2rem, 5vw, 3rem); color: #e5e7eb; margin: 0; }
+.typing { font-size: 1.35rem; height: 40px; min-height: 40px; line-height: 40px; color: #9ca3af; margin-top: .5rem; display: inline-flex; align-items: center; gap: .6rem; flex-wrap: nowrap; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+/* Make role stand out more */
+/* Removed role-badge container to avoid size jumps */
+.typing .role { font-size: 1.12em; font-weight: 900; letter-spacing: .35px; background: linear-gradient(90deg, #93c5fd, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 26px rgba(99,102,241,.35); white-space: pre; }
+/* When role is empty, ensure no stray spacing */
+.typing .role:empty::before { content: ""; }
+/* Console-like block caret */
+.typing .caret { display: inline-block; width: .6rem; height: 1.1em; background: #9ca3af; border-radius: 2px; opacity: 1; transform: translateY(0); animation: blink 1s steps(1, start) infinite; box-shadow: 0 0 12px rgba(148,163,184,.45); }
+@keyframes blink { 50% { opacity: 0; } }
+.subtitle { color: #9ca3af; margin-top: 1rem; max-width: 60ch; }
+.actions { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.btn { background: #0ea5e9; color: #0b1020; padding: .7rem 1rem; border-radius: .75rem; text-decoration: none; font-weight: 600; }
+.btn.secondary { background: transparent; border: 1px solid #1f2937; color: #e5e7eb; }
+
+/* Reemplazo: logo plano sin círculo */
+.logo-hero-wrap { position: relative; width: clamp(220px, 55vw, 380px); margin: 0 auto; display:flex; justify-content:center; align-items:center; }
+.logo-hero { width: 100%; height: auto; display:block; filter: drop-shadow(0 4px 22px rgba(14,165,233,.35)) drop-shadow(0 0 8px rgba(99,102,241,.35)); animation: logoFloat 8s ease-in-out infinite; transition: transform .9s cubic-bezier(.16,.84,.29,1.12), filter .5s ease, opacity .5s ease; will-change: transform, filter; }
+@keyframes logoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Eliminados pseudo-elementos de fondo (antes ::before / ::after) */
+/* Keyframes de flicker/glow */
+@keyframes hoverGlitch { 0% { filter: drop-shadow(0 0 10px rgba(99,102,241,.55)) drop-shadow(0 0 4px rgba(14,165,233,.45)); } 15% { filter: drop-shadow(0 0 14px rgba(99,102,241,.75)) hue-rotate(8deg) saturate(1.2); } 22% { filter: drop-shadow(0 0 8px rgba(14,165,233,.6)) hue-rotate(-10deg) saturate(1.15); } 30% { filter: drop-shadow(0 0 16px rgba(168,85,247,.6)); } 45% { filter: drop-shadow(0 0 9px rgba(14,165,233,.55)); } 60% { filter: drop-shadow(0 0 18px rgba(99,102,241,.7)) saturate(1.25); } 100% { filter: drop-shadow(0 4px 22px rgba(14,165,233,.35)) drop-shadow(0 0 8px rgba(99,102,241,.35)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-hero-wrap:hover .logo-hero,
+  .logo-hero-wrap:focus-visible .logo-hero { transform: translateY(-4px) scale(1.07) rotate(-1.2deg); animation: logoFloat 8s ease-in-out infinite, hoverGlitch 1.6s steps(1,end); filter: drop-shadow(0 0 24px rgba(14,165,233,.55)) drop-shadow(0 0 12px rgba(99,102,241,.6)) saturate(1.15); }
+}
+
+.logo-hero-wrap:active .logo-hero { transform: scale(.96) translateY(2px) rotate(0deg); transition-duration:.25s; }
+.logo-hero-wrap:focus-within { outline: 2px solid #1d4ed8; outline-offset: 6px; border-radius:24px; }
+
+@media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .logo-hero { animation:none; } }
+@media screen and (min-width: 1800px) { .hero { min-height: 1060px; } }

@@ -1,0 +1,176 @@
+{
+  "header": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "ariaHome": "Go to start"
+  },
+  "hero": {
+    "hi": "Hi, I'm",
+    "rolePrefix": "Developer",
+    "subtitle": "I build fast, accessible and modern web experiences — Backend, Frontend and Fullstack solutions.",
+    "downloadCv": "Download CV",
+    "viewProjects": "View projects"
+  },
+  "about": {
+    "headline1": "I build fullstack experiences",
+    "headline2": "combining technical clarity and visual detail.",
+    "pitch": "I'm Alejandro de Jesús Muñoz Arboleda. 4+ years crafting end‑to‑end products: expressive API design, solid data models and accessible, fluid frontends. I focus on reducing friction, speeding delivery and leaving maintainable foundations.",
+    "stats": {
+      "experience": "Years experience",
+      "projects": "Delivered projects",
+      "apis": "APIs designed",
+      "collabs": "Collaborations"
+    },
+    "principles": {
+      "clarity": "Clarity & precise naming",
+      "architecture": "Pragmatic architecture",
+      "observability": "Observability & metrics",
+      "a11y": "Accessibility & performance",
+      "delivery": "Incremental quality delivery"
+    },
+    "quote": "My goal is not just to deliver code, but solutions that endure.",
+  "quoteAuthor": "Daily mindset",
+    "cta": {
+      "talk": "Let's talk",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "cv": "CV"
+    }
+  },
+  "skills": {
+    "title": "Stack & Skills",
+    "subtitle": "Explore my stack.",
+    "subtitleHint": "Hover or tap an icon to view technical details.",
+    "total": "Total",
+    "placeholderTitle": "Explore the stack",
+    "placeholderSub": "Hover or tap an icon to view technical details.",
+    "drawer": {
+      "levelRelative": "Relative level",
+      "close": "Close detail"
+    },
+    "levels": {
+      "Avanzado": "Advanced",
+      "Intermedio": "Intermediate",
+      "Base": "Base"
+    },
+    "items": {
+      "typescript": { "desc": "Type-safe JavaScript at scale: advanced generics, API contracts, incremental refactors and DX patterns." },
+      "angular": { "desc": "Enterprise SPA architecture with standalone APIs, signals, performance budgets and accessibility." },
+      "rxjs": { "desc": "Reactive composition: higher-order streams, multicasting, memory-safe subscriptions and backpressure strategies." },
+      "scss": { "desc": "Design systems with layered tokens, responsive mixins, theming and maintainable partial architecture." },
+      "tailwindcss": { "desc": "Utility-first styling: composition, semantic extraction, performance purging and rapid prototyping." },
+      "react": { "desc": "Component-driven UIs: hooks patterns, state modeling and incremental migration strategies." },
+      "javascript": { "desc": "Deep language knowledge: event loop, perf profiling, async patterns, module design and tooling." },
+      "nodejs": { "desc": "APIs & tooling: modular services, streaming, process orchestration and productivity scripts." },
+      "nestjs": { "desc": "Structured backend with decorators, DI, modular boundaries and testable architecture." },
+      "express": { "desc": "Lean REST services: routing composition, middleware pipelines and pragmatic error handling." },
+      "restapis": { "desc": "Consistent resource modeling, pagination, filtering, versioning and contract clarity." },
+      "django": { "desc": "Robust backend: ORM optimization, auth flows, admin customization and scalability patterns." },
+      "djangorestframework": { "desc": "Clean API surfaces: serializers layering, viewsets, throttling, permissions and testability." },
+      "docker": { "desc": "Containerization for reproducible builds, multi-stage images, local parity and delivery pipelines." },
+      "cicd": { "desc": "Automated quality: pipelines for lint, test, build, preview deployments and tagged releases." },
+      "linux": { "desc": "Everyday CLI & system: shell tooling, permissions, processes, networking and deployment hygiene." },
+      "postgresql": { "desc": "Relational modeling, indexing strategy, query tuning, migrations and integrity constraints." },
+      "mysql": { "desc": "Reliable relational storage: schema design, query analysis and operational maintenance." },
+      "firebase": { "desc": "Serverless acceleration: auth, real-time DB, storage and pragmatic prototyping flows." },
+      "postman": { "desc": "API collaboration: contract validation, collections, environment orchestration and monitors." },
+      "git": { "desc": "Branching models, rebases, bisect debugging, release tagging and collaborative workflows." },
+      "gitlab": { "desc": "Integrated pipelines: CI jobs orchestration, artifacts and merge request quality gates." },
+      "github": { "desc": "Open source collaboration: actions, issue workflows and dependency security hygiene." },
+      "figma": { "desc": "Design collaboration: component systems, tokens alignment and developer handoff clarity." }
+    }
+  },
+  "contact": {
+    "title": "Contact"
+  },
+  "projects": {
+    "title": "Featured Projects & Case Studies",
+    "subtitle": "Selection of work showing architecture, scalability, real-time and focus on user experience.",
+    "privateNote": "Besides these, I've collaborated on private projects (internal SaaS and automation tools) whose full details I can't publish, but I can discuss architecture and technical decisions in an interview.",
+    "filterAll": "All",
+    "empty": "No projects in this category yet.",
+    "badgeFeatured": "Featured",
+    "demo": "Demo",
+    "code": "Code",
+    "status": {
+      "publico": "public",
+      "privado": "private",
+      "wip": "wip"
+    },
+    "items": {
+      "proyi": {
+        "desc": "Platform to operationalize internal processes: real-time task orchestration, async workers, audit trails and multi-role access.",
+        "h1": "Real-time progress updates via WebSockets",
+        "h2": "Background processing with Celery + Redis queues",
+        "h3": "Modular API design (REST + typed contracts)",
+        "h4": "Role-based access & granular permissions",
+        "h5": "Containerized stack for reproducible deployments"
+      },
+      "commands": {
+        "desc": "Central hub to execute, catalogue and monitor recurring operational commands with history & audit.",
+        "h1": "Unified interface for command execution",
+        "h2": "Execution logs with timestamp & status",
+        "h3": "Lightweight Django backend + minimal frontend"
+      }
+    }
+  },
+  "contactSection": {
+    "title": "Let's talk about your next project",
+    "lead": "I usually reply in < 24h. Tell me what you want to build or how I can help accelerate your product.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "motive": "Reason",
+      "message": "Message",
+      "send": "Send message",
+      "retry": "Retry",
+      "success": "✔ Message sent. Thank you! I'll reply soon.",
+      "error": "✖ Could not send. Try again.",
+      "motives": {
+        "Proyecto": "Project",
+        "Colaboración": "Collaboration",
+        "Consultoría": "Consulting",
+        "Otro": "Other"
+      },
+      "errors": {
+        "Requerido": "Required",
+        "Min2": "Min 2 characters",
+        "EmailNoValido": "Invalid email",
+        "MuyCorto": "Too short",
+        "SeleccionaMotivo": "Select a reason",
+        "MinMensaje": "Min 20 characters",
+        "EmailCopiado": "Email copied",
+        "NoCopiar": "Copy failed"
+      }
+    },
+    "methods": {
+      "title": "Direct alternatives",
+      "lead": "If you prefer a quick channel, pick one and I'll reply soon.",
+      "toastClose": "Close alert"
+    ,
+    "channels": {
+      "email": { "label": "Email", "desc": "Copy my email and write me directly." },
+      "linkedin": { "label": "LinkedIn", "desc": "Connect professionally and send a message." },
+      "github": { "label": "GitHub", "desc": "Explore public code and projects." }
+    }
+    }
+  },
+  "footer": {
+    "tagline": "Building scalable solutions with focus on performance & DX.",
+    "sections": "Sections",
+    "connect": "Connect",
+    "contactDirect": "Direct Contact",
+    "copyEmail": "Copy email",
+    "copyPhone": "Copy phone",
+    "cv": "CV",
+    "emailCopied": "Email copied",
+    "phoneCopied": "Phone copied",
+    "copyFail": "Copy failed",
+    "clickToCopy": "Click to copy",
+    "madeWith": "Made with",
+    "rights": "All rights reserved."
+  }
+}

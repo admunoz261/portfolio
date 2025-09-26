@@ -1,0 +1,119 @@
+<section class="skills-section" role="region" aria-labelledby="skills-title">
+  <div class="inner icon-board-layout">
+    <header class="header compact">
+      <div class="heading-block">
+    <h2 id="skills-title" class="title">{{ 'skills.title' | t }}</h2>
+  <p class="subtitle intro-text">{{ 'skills.subtitle' | t }} <span class="muted">{{ 'skills.subtitleHint' | t }}</span></p>
+      </div>
+      <div class="summary inline" aria-label="Resumen de habilidades" role="group">
+        <div class="summary-item total" role="group" [attr.aria-label]="'Total de habilidades: ' + totalCount()">
+          <div class="summary-top">
+            <span class="label">{{ 'skills.total' | t }}</span>
+            <span class="val">{{ totalCount() }}</span>
+          </div>
+          <div class="mini-bar ghost" aria-hidden="true"><span class="fill" style="--pct:100"></span></div>
+          <div class="mini-note">100%</div>
+        </div>
+        <div class="summary-item lvl-advanced" role="group" [attr.aria-label]="'Avanzado: ' + levelCount('Avanzado') + ' de ' + totalCount() + ' (' + levelPercentOfTotal('Avanzado') + '%)'">
+          <div class="summary-top">
+            <span class="label">A</span>
+            <span class="val">{{ levelCount('Avanzado') }}</span>
+          </div>
+          <div class="mini-bar" aria-hidden="true"><span class="fill" [style.--pct]="levelPercentOfTotal('Avanzado')"></span></div>
+          <div class="mini-note">{{ levelPercentOfTotal('Avanzado') }}%</div>
+        </div>
+        <div class="summary-item lvl-intermediate" role="group" [attr.aria-label]="'Intermedio: ' + levelCount('Intermedio') + ' de ' + totalCount() + ' (' + levelPercentOfTotal('Intermedio') + '%)'">
+          <div class="summary-top">
+            <span class="label">M</span>
+            <span class="val">{{ levelCount('Intermedio') }}</span>
+          </div>
+          <div class="mini-bar" aria-hidden="true"><span class="fill" [style.--pct]="levelPercentOfTotal('Intermedio')"></span></div>
+          <div class="mini-note">{{ levelPercentOfTotal('Intermedio') }}%</div>
+        </div>
+        <div class="summary-item lvl-base" role="group" [attr.aria-label]="'Base: ' + levelCount('Base') + ' de ' + totalCount() + ' (' + levelPercentOfTotal('Base') + '%)'">
+          <div class="summary-top">
+            <span class="label">B</span>
+            <span class="val">{{ levelCount('Base') }}</span>
+          </div>
+          <div class="mini-bar" aria-hidden="true"><span class="fill" [style.--pct]="levelPercentOfTotal('Base')"></span></div>
+          <div class="mini-note">{{ levelPercentOfTotal('Base') }}%</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="board-wrapper">
+      <div class="skills-grid" role="list" aria-label="Iconos de habilidades" (keydown)="onKey($event)" (mousemove)="userInteracted()" (touchstart)="userInteracted()">
+        <button
+          type="button"
+          class="skill-icon"
+          *ngFor="let s of ordered(); let i = index; trackBy: trackSkill"
+          (mouseenter)="enterSkill(s)"
+          (mouseleave)="leaveSkill(s)"
+          (focus)="enterSkill(s)"
+          (blur)="leaveSkill(s)"
+          (click)="selectSkill(s)"
+          (keydown.enter)="selectSkill(s)"
+          [class.active]="activeSkill() === s"
+          [class.hover]="hoverSkill() === s"
+          [class.first]="i === 0"
+          [class.highlight]="s.highlight"
+          [attr.data-cat]="s.category"
+          role="listitem"
+          [attr.aria-label]="s.name + ' - ' + s.level + (s.years ? ' ('+s.years+' años)' : '')"
+          [attr.aria-pressed]="activeSkill()===s"
+          [attr.aria-selected]="activeSkill()===s">
+          <span class="icon-shell" aria-hidden="true">
+            <img *ngIf="s.icon" [src]="s.icon" [alt]="''" />
+            <span *ngIf="!s.icon" class="txt-fallback">{{ s.name.charAt(0) }}</span>
+          </span>
+          <span class="years-badge" *ngIf="s.years" aria-hidden="true">{{ s.years }}a</span>
+          <span class="lvl-badge level-{{ s.level | lowercase }}" aria-hidden="true">{{ levelBadge(s.level) }}</span>
+          <span class="tooltip" role="tooltip">
+            <span class="tt-inner">
+              <strong class="tt-name">{{ s.name }}</strong>
+              <span class="tt-meta">{{ ('skills.levels.' + s.level) | t }}<ng-container *ngIf="s.years"> · {{ s.years }} a</ng-container></span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+  <aside class="skill-drawer" [class.empty]="!displayedSkill()" aria-live="polite" aria-label="Detalle de habilidad">
+        <div class="drawer-swapper">
+        <ng-container *ngIf="displayedSkill() as d; else noSkill">
+          <div class="drawer-header">
+            <div class="drawer-icon">
+              <img *ngIf="d.icon" [src]="d.icon" [alt]="''" />
+              <span *ngIf="!d.icon">{{ d.name.charAt(0) }}</span>
+            </div>
+            <div class="drawer-head-meta">
+              <h3 class="drawer-title">{{ d.name }}</h3>
+              <div class="drawer-tags">
+                <span class="tag level level-{{ d.level | lowercase }}">{{ ('skills.levels.' + d.level) | t }}</span>
+                <span class="tag years" *ngIf="d.years">{{ d.years }} a</span>
+                <span class="tag category">{{ d.category }}</span>
+                <span class="tag core" *ngIf="d.highlight">CORE</span>
+              </div>
+            </div>
+          </div>
+          <div class="drawer-body">
+            <p class="description">
+              {{ (d.notes || 'skills.placeholderTitle') | t }}
+            </p>
+            <div class="progress-block">
+              <div class="progress-label">{{ 'skills.drawer.levelRelative' | t }}</div>
+              <div class="bar"><div class="fill level-{{ d.level | lowercase }}" [style.width.%]="levelPercent(d.level)"></div></div>
+            </div>
+          </div>
+          <button type="button" class="close-drawer" (click)="clearActive()" [attr.aria-label]="'skills.drawer.close' | t">✕</button>
+        </ng-container>
+        <ng-template #noSkill>
+          <div class="placeholder intro">
+            <p class="ph-title">{{ 'skills.placeholderTitle' | t }}</p>
+            <p class="ph-sub">{{ 'skills.placeholderSub' | t }}</p>
+          </div>
+        </ng-template>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

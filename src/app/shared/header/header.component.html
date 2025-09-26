@@ -1,0 +1,46 @@
+<header class="header" [class.scrolled]="scrolled">
+  <div class="container">
+  <a class="brand" href="#" role="button" [attr.aria-label]="'header.ariaHome' | t" (click)="onNav($event, 'hero')">
+      <img src="assets/logo-bug.svg" alt="Logo" class="brand__logo" width="32" height="32" loading="eager" decoding="async" />
+      <span class="brand__text">{{ name }}</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="nav nav--desktop">
+      <a href="/" (click)="onNav($event, 'about')">{{ 'header.about' | t }}</a>
+      <a href="/" (click)="onNav($event, 'skills')">{{ 'header.skills' | t }}</a>
+      <a href="/" (click)="onNav($event, 'projects')">{{ 'header.projects' | t }}</a>
+      <a href="/" (click)="onNav($event, 'contact')">{{ 'header.contact' | t }}</a>
+      <button class="lang" (click)="toggleLang()" [attr.aria-label]="'Change language to ' + (i18n.currentLang()==='es' ? 'English' : 'Español')">
+        <img *ngIf="i18n.currentLang()==='es'" src="assets/icons/lang-es.svg" alt="" aria-hidden="true" width="18" height="12" />
+        <img *ngIf="i18n.currentLang()==='en'" src="assets/icons/lang-en.svg" alt="" aria-hidden="true" width="18" height="12" />
+        <span>{{ i18n.currentLang() | uppercase }}</span>
+      </button>
+    </nav>
+
+    <!-- Mobile actions (menu + language) -->
+    <div class="actions-mobile">
+      <button class="lang lang--mobile" (click)="toggleLang()" [attr.aria-label]="'Change language to ' + (i18n.currentLang()==='es' ? 'English' : 'Español')">
+        <img *ngIf="i18n.currentLang()==='es'" src="assets/icons/lang-es.svg" alt="" aria-hidden="true" width="18" height="12" />
+        <img *ngIf="i18n.currentLang()==='en'" src="assets/icons/lang-en.svg" alt="" aria-hidden="true" width="18" height="12" />
+        <span>{{ i18n.currentLang() | uppercase }}</span>
+      </button>
+      <button class="menu-toggle" (click)="toggleMenu()" aria-label="Menu" aria-haspopup="true" [attr.aria-expanded]="menuOpen()" aria-controls="radial-menu">
+        <span class="menu-toggle__icon" [class.open]="menuOpen()">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Overlay -->
+    <div class="radial-wrapper" [class.open]="menuOpen()" (click)="closeMenu()"></div>
+    <!-- Panel (antes radial-menu) -->
+    <div id="radial-menu" class="radial-menu" [class.open]="menuOpen()" role="menu" aria-label="Navegación móvil" (click)="$event.stopPropagation()">
+      <button role="menuitem" (click)="onNav($event, 'about')">{{ 'header.about' | t }}</button>
+      <button role="menuitem" (click)="onNav($event, 'skills')">{{ 'header.skills' | t }}</button>
+      <button role="menuitem" (click)="onNav($event, 'projects')">{{ 'header.projects' | t }}</button>
+      <button role="menuitem" (click)="onNav($event, 'contact')">{{ 'header.contact' | t }}</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+</header>

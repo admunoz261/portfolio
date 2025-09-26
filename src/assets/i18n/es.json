@@ -1,0 +1,176 @@
+{
+  "header": {
+    "about": "Sobre mí",
+    "skills": "Skills",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "ariaHome": "Ir al inicio"
+  },
+  "hero": {
+    "hi": "Hola, soy",
+    "rolePrefix": "Desarrollador",
+    "subtitle": "Construyo experiencias web rápidas, accesibles y modernas — Backend, Frontend y soluciones Fullstack.",
+    "downloadCv": "Descargar CV",
+    "viewProjects": "Ver proyectos"
+  },
+  "about": {
+    "headline1": "Construyo experiencias fullstack",
+    "headline2": "que combinan claridad técnica y detalle visual.",
+    "pitch": "Soy Alejandro de Jesús Muñoz Arboleda. Más de 4 años creando productos end‑to‑end: diseño de APIs expresivas, modelos de datos sólidos y frontends accesibles y fluidos. Busco reducir fricción, acelerar entregas y dejar bases mantenibles.",
+    "stats": {
+      "experience": "Años de experiencia",
+      "projects": "Proyectos entregados",
+      "apis": "APIs diseñadas",
+      "collabs": "Colaboraciones"
+    },
+    "principles": {
+      "clarity": "Claridad y naming preciso",
+      "architecture": "Arquitectura pragmática",
+      "observability": "Observabilidad y métricas",
+      "a11y": "Accesibilidad y rendimiento",
+      "delivery": "Entrega incremental con calidad"
+    },
+    "quote": "Mi objetivo no es solo entregar código, sino soluciones que perduren.",
+  "quoteAuthor": "Mi enfoque diario",
+    "cta": {
+      "talk": "Hablemos",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "cv": "CV"
+    }
+  },
+  "skills": {
+    "title": "Stack & Habilidades",
+    "subtitle": "Explora mi stack.",
+    "subtitleHint": "Pasa el cursor o toca un icono para ver detalles técnicos.",
+    "total": "Total",
+    "placeholderTitle": "Explora el stack",
+    "placeholderSub": "Pasa el cursor o toca un icono para ver detalles técnicos.",
+    "drawer": {
+      "levelRelative": "Nivel relativo",
+      "close": "Cerrar detalle"
+    },
+    "levels": {
+      "Avanzado": "Avanzado",
+      "Intermedio": "Intermedio",
+      "Base": "Base"
+    },
+    "items": {
+  "typescript": { "desc": "JavaScript con tipado a escala: genéricos avanzados, contratos de APIs, refactors incrementales y patrones de DX." },
+  "angular": { "desc": "Arquitectura SPA enterprise: standalone APIs, signals, presupuestos de performance y accesibilidad." },
+  "rxjs": { "desc": "Composición reactiva: streams de orden superior, multicasting, suscripciones seguras y manejo de backpressure." },
+  "scss": { "desc": "Sistemas de diseño: tokens en capas, mixins responsivos, theming y arquitectura mantenible de parciales." },
+  "tailwindcss": { "desc": "Estilos utility-first: composición, extracción semántica, purga de performance y prototipado rápido." },
+  "react": { "desc": "UIs orientadas a componentes: patrones de hooks, modelado de estado y migraciones incrementales." },
+  "javascript": { "desc": "Dominio profundo del lenguaje: event loop, perfilado de rendimiento, patrones async, diseño modular y tooling." },
+  "nodejs": { "desc": "APIs y tooling: servicios modulares, streaming, orquestación de procesos y scripts de productividad." },
+  "nestjs": { "desc": "Backend estructurado con decoradores, DI, límites modulares y arquitectura testeable." },
+  "express": { "desc": "Servicios REST ligeros: composición de rutas, pipelines de middleware y manejo pragmático de errores." },
+  "restapis": { "desc": "Modelado consistente de recursos, paginación, filtrado, versionado y claridad de contrato." },
+  "django": { "desc": "Backend robusto: optimización de ORM, flujos de auth, personalización de admin y patrones escalables." },
+  "djangorestframework": { "desc": "Superficies limpias de API: capas de serializers, viewsets, throttling, permisos y testeabilidad." },
+  "docker": { "desc": "Contenerización para builds reproducibles, imágenes multi-stage, paridad local y pipelines de entrega." },
+  "cicd": { "desc": "Calidad automatizada: pipelines para lint, test, build, despliegues preview y releases etiquetadas." },
+  "linux": { "desc": "Uso diario CLI & sistema: tooling de shell, permisos, procesos, red y buenas prácticas de despliegue." },
+  "postgresql": { "desc": "Modelado relacional, estrategia de índices, tuning de queries, migraciones y constraints de integridad." },
+  "mysql": { "desc": "Almacen relacional fiable: diseño de esquemas, análisis de queries y mantenimiento operativo." },
+  "firebase": { "desc": "Aceleración serverless: auth, base de datos en tiempo real, storage y prototipado pragmático." },
+  "postman": { "desc": "Colaboración en APIs: validación de contratos, colecciones, orquestación de entornos y monitores." },
+  "git": { "desc": "Modelos de branching, rebases, debugging con bisect, etiquetado de releases y flujos colaborativos." },
+  "gitlab": { "desc": "Pipelines integradas: orquestación de jobs CI, artifacts y quality gates en merge requests." },
+  "github": { "desc": "Colaboración open source: actions, flujos de issues y seguridad de dependencias." },
+  "figma": { "desc": "Colaboración de diseño: sistemas de componentes, alineación de tokens y handoff claro a desarrollo." }
+    }
+  },
+  "contact": {
+    "title": "Contacto"
+  },
+  "projects": {
+    "title": "Proyectos destacados & casos de estudio",
+    "subtitle": "Selección de trabajos que muestran arquitectura, escalabilidad, tiempo real y foco en experiencia de usuario.",
+    "privateNote": "Además de estos, he colaborado en otros proyectos privados (SaaS internos y herramientas de automatización) cuyos detalles completos no puedo publicar, pero puedo conversar sobre arquitectura y decisiones técnicas durante una entrevista.",
+    "filterAll": "Todos",
+    "empty": "No hay proyectos en esta categoría todavía.",
+    "badgeFeatured": "Destacado",
+    "demo": "Demo",
+    "code": "Código",
+    "status": {
+      "publico": "público",
+      "privado": "privado",
+      "wip": "en progreso"
+    },
+    "items": {
+      "proyi": {
+        "desc": "Plataforma para operacionalizar procesos internos: orquestación de tareas en tiempo real, workers asíncronos, auditoría y acceso multi‑rol.",
+        "h1": "Actualizaciones en tiempo real vía WebSockets",
+        "h2": "Procesamiento en background con Celery + Redis",
+        "h3": "Diseño modular de APIs (REST + contratos tipados)",
+        "h4": "Acceso basado en roles y permisos granulares",
+        "h5": "Stack contenedorizado para despliegues reproducibles"
+      },
+      "commands": {
+        "desc": "Hub central para ejecutar, catalogar y monitorear comandos operativos recurrentes con historial y auditoría.",
+        "h1": "Interfaz unificada para ejecución de comandos",
+        "h2": "Logs de ejecución con hora y estado",
+        "h3": "Backend Django ligero + frontend mínimo"
+      }
+    }
+  },
+  "contactSection": {
+    "title": "Hablemos de tu próximo proyecto",
+    "lead": "Respondo normalmente en < 24h. Cuéntame qué quieres construir o cómo puedo ayudarte a acelerar tu producto.",
+    "form": {
+      "name": "Nombre",
+      "email": "Email",
+      "subject": "Asunto",
+      "motive": "Motivo",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "retry": "Reintentar",
+      "success": "✔ Mensaje enviado. ¡Gracias! Responderé pronto.",
+      "error": "✖ No se pudo enviar. Intenta nuevamente.",
+      "motives": {
+        "Proyecto": "Proyecto",
+        "Colaboración": "Colaboración",
+        "Consultoría": "Consultoría",
+        "Otro": "Otro"
+      },
+      "errors": {
+        "Requerido": "Requerido",
+        "Min2": "Mínimo 2 caracteres",
+        "EmailNoValido": "Email no válido",
+        "MuyCorto": "Muy corto",
+        "SeleccionaMotivo": "Selecciona un motivo",
+        "MinMensaje": "Mínimo 20 caracteres",
+        "EmailCopiado": "Email copiado",
+        "NoCopiar": "No se pudo copiar"
+      }
+    },
+    "methods": {
+      "title": "Alternativas directas",
+      "lead": "Si prefieres un canal rápido, elige una de estas opciones y te responderé pronto.",
+      "toastClose": "Cerrar alerta"
+    ,
+    "channels": {
+      "email": { "label": "Email", "desc": "Copia mi correo y escríbeme directamente." },
+      "linkedin": { "label": "LinkedIn", "desc": "Conecta profesionalmente y envíame un mensaje." },
+      "github": { "label": "GitHub", "desc": "Explora código y proyectos públicos." }
+    }
+    }
+  },
+  "footer": {
+    "tagline": "Construyendo soluciones escalables con foco en performance y DX.",
+    "sections": "Secciones",
+    "connect": "Conecta",
+    "contactDirect": "Contacto Directo",
+    "copyEmail": "Copiar correo",
+    "copyPhone": "Copiar teléfono",
+    "cv": "CV",
+    "emailCopied": "Email copiado",
+    "phoneCopied": "Teléfono copiado",
+    "copyFail": "No se pudo copiar",
+    "clickToCopy": "Click para copiar",
+    "madeWith": "Hecho con",
+    "rights": "Todos los derechos reservados."
+  }
+}

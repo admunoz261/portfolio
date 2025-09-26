@@ -1,0 +1,24 @@
+<section class="hero" id="hero">
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <canvas #networkCanvas class="network" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="left">
+      <p class="kicker">{{ 'hero.hi' | t }}</p>
+      <h1 class="title">Alejandro de Jesús Muñoz Arboleda</h1>
+      <p class="typing">
+        {{ 'hero.rolePrefix' | t }} <span class="role" aria-live="polite">Fullstack</span>
+        <span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="subtitle">{{ 'hero.subtitle' | t }}</p>
+      <div class="actions">
+        <a class="btn" href="/cv/Cv.pdf" download>{{ 'hero.downloadCv' | t }}</a>
+        <a class="btn secondary" href="/" (click)="scrollTo('projects', $event)">{{ 'hero.viewProjects' | t }}</a>
+      </div>
+    </div>
+    <div class="right">
+      <div class="logo-hero-wrap">
+        <img src="assets/logo-bug.svg" alt="Logo personal" class="logo-hero" />
+      </div>
+    </div>
+  </div>
+</section>

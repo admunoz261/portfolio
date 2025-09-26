@@ -1,0 +1,62 @@
+<section class="projects-section" id="projects" role="region" aria-labelledby="projects-title">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="projects-inner">
+    <header class="projects-header">
+  <h2 id="projects-title" class="title">{{ 'projects.title' | t }}</h2>
+  <p class="subtitle">{{ 'projects.subtitle' | t }}</p>
+  <p class="private-note" aria-live="polite">{{ 'projects.privateNote' | t }}</p>
+      <div class="filters" role="tablist" aria-label="Filtrar por categoría">
+        <button type="button" *ngFor="let c of categories()" class="filter-btn" [class.active]="isSelected(c)" role="tab" [attr.aria-selected]="isSelected(c)" (click)="selectCategory(c)">
+          <span class="dot" aria-hidden="true"></span>{{ c === 'all' ? ('projects.filterAll' | t) : c }}
+        </button>
+      </div>
+    </header>
+  <div class="projects-grid" *ngIf="filteredProjects() as list" [attr.data-empty]="!list.length" [class.two-projects]="list.length === 2" [attr.role]="list.length === 2 ? 'list' : null">
+  <p class="empty" *ngIf="!list.length">{{ 'projects.empty' | t }}</p>
+  <article class="project-card" *ngFor="let p of list" [class.featured]="p.featured" tabindex="0" [attr.aria-label]="p.title + ' — ' + (p.role || '')" [attr.role]="list.length === 2 ? 'listitem' : null">
+        <div class="pc-glow" aria-hidden="true"></div>
+
+        <!-- Portada / Cover -->
+        <div class="pc-cover" [class.has-image]="p.image">
+          <div class="cover-ratio">
+            <img *ngIf="p.image && !failedImages().has(p.id)" #coverImg class="cover-img" [src]="p.image" [attr.alt]="p.imageAlt || p.title" (error)="onImgError(p.id)" loading="lazy" decoding="async" />
+            <!-- Fallback dinámico: visible si no hay p.image o tras error -->
+            <div *ngIf="!p.image || failedImages().has(p.id); else imgOk" class="cover-fallback">
+              <div class="cf-inner">
+                <span class="cf-title">{{ p.title }}</span>
+                <span class="cf-tag" *ngIf="p.status">{{ p.status }}</span>
+              </div>
+            </div>
+            <ng-template #imgOk></ng-template>
+          </div>
+          <span class="status-badge" *ngIf="p.status" [attr.data-status]="p.status">{{ p.status }}</span>
+        </div>
+
+        <div class="pc-head">
+          <div class="pc-meta">
+            <h3 class="pc-title">{{ p.title }}</h3>
+            <div class="pc-badges">
+              <span class="badge role" *ngIf="p.role">{{ p.role }}</span>
+              <span class="badge period" *ngIf="p.period">{{ p.period }}</span>
+              <span class="badge featured-badge" *ngIf="p.featured">{{ 'projects.badgeFeatured' | t }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">{{ p.description | t }}</p>
+          <ul class="pc-highlights" *ngIf="p.highlights?.length">
+            <li *ngFor="let h of p.highlights">{{ h | t }}</li>
+          </ul>
+        </div>
+        <div class="pc-stack" aria-label="Tecnologías">
+          <span class="stack-chip" *ngFor="let t of p.stack">{{ t }}</span>
+        </div>
+        <div class="pc-actions" *ngIf="p.demo || p.repo">
+          <a *ngIf="p.demo" class="action demo" [href]="p.demo" target="_blank" rel="noopener" [attr.aria-label]="('projects.demo' | t) + ' ' + p.title">{{ 'projects.demo' | t }}</a>
+          <a *ngIf="p.repo" class="action repo" [href]="p.repo" target="_blank" rel="noopener" [attr.aria-label]="('projects.code' | t) + ' ' + p.title">{{ 'projects.code' | t }}</a>
+        </div>
+      </article>
+    </div>
+    <!-- swipe-hint eliminado por mejora UX en móvil -->
+  </div>
+</section>
