@@ -193,6 +193,41 @@
   .skill-drawer.sheet { position:static; left:auto; bottom:auto; transform:none; box-shadow:0 4px 22px -6px rgba(14,165,233,.25); }
   .skills-grid { --cell: clamp(64px,22vw,84px); }
   .skill-drawer.empty { min-height:180px; box-shadow:none; }
+
+  /* OPTIMIZACIÓN: Reducir efectos pesados en móvil */
+  .skill-icon,
+  .skill-icon::after,
+  .skill-icon.highlight::after,
+  .skill-icon[data-cat]::before {
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
+    /* Mantener gradientes y color */
+  }
+  .skill-icon img {
+    box-shadow: none !important;
+    filter: none !important;
+    backface-visibility: visible !important;
+    transform: none !important;
+  }
+  .skill-drawer {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid #223247;
+    background: linear-gradient(145deg,#0d1624,#101d30 60%,#0f2438);
+  }
+  .years-badge {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .progress-block .fill {
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  .skill-icon .tooltip {
+    display: none !important;
+  }
 }
 @media (max-width: 480px) { .title { font-size:2.05rem; } .summary-item { min-width:62px; } }
 

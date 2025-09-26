@@ -22,6 +22,8 @@ interface SkillItem {
   styleUrl: './skills.component.scss'
 })
 export class SkillsComponent implements AfterViewInit, OnDestroy {
+  // Detecta si la pantalla es móvil (ancho < 640px)
+  isMobileScreen = window.matchMedia('(max-width: 640px)').matches;
   private readonly all = signal<SkillItem[]>([
     { name: 'TypeScript', category: 'Frontend', level: 'Avanzado', years: 4, icon: 'assets/icons/typescript.svg', highlight: true, notes: 'skills.items.typescript.desc' },
     { name: 'Angular', category: 'Frontend', level: 'Avanzado', years: 4, icon: 'assets/icons/angular.svg', highlight: true, notes: 'skills.items.angular.desc' },

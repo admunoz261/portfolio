@@ -47,10 +47,6 @@
           type="button"
           class="skill-icon"
           *ngFor="let s of ordered(); let i = index; trackBy: trackSkill"
-          (mouseenter)="enterSkill(s)"
-          (mouseleave)="leaveSkill(s)"
-          (focus)="enterSkill(s)"
-          (blur)="leaveSkill(s)"
           (click)="selectSkill(s)"
           (keydown.enter)="selectSkill(s)"
           [class.active]="activeSkill() === s"
@@ -63,17 +59,17 @@
           [attr.aria-pressed]="activeSkill()===s"
           [attr.aria-selected]="activeSkill()===s">
           <span class="icon-shell" aria-hidden="true">
-            <img *ngIf="s.icon" [src]="s.icon" [alt]="''" />
+              <img *ngIf="s.icon" [src]="s.icon" [alt]="''" loading="lazy" />
             <span *ngIf="!s.icon" class="txt-fallback">{{ s.name.charAt(0) }}</span>
           </span>
           <span class="years-badge" *ngIf="s.years" aria-hidden="true">{{ s.years }}a</span>
           <span class="lvl-badge level-{{ s.level | lowercase }}" aria-hidden="true">{{ levelBadge(s.level) }}</span>
-          <span class="tooltip" role="tooltip">
-            <span class="tt-inner">
-              <strong class="tt-name">{{ s.name }}</strong>
-              <span class="tt-meta">{{ ('skills.levels.' + s.level) | t }}<ng-container *ngIf="s.years"> · {{ s.years }} a</ng-container></span>
+            <span class="tooltip" role="tooltip" *ngIf="!isMobileScreen">
+              <span class="tt-inner">
+                <strong class="tt-name">{{ s.name }}</strong>
+                <span class="tt-meta">{{ ('skills.levels.' + s.level) | t }}<ng-container *ngIf="s.years"> · {{ s.years }} a</ng-container></span>
+              </span>
             </span>
-          </span>
         </button>
       </div>
 
