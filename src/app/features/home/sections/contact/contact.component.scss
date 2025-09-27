@@ -92,7 +92,8 @@ select:focus + .pseudo-arrow, .field-group.select-wrap:focus-within::after { bac
 .status .fail { color:#f87171; }
 
 /* Toast */
-.toast { position:fixed; top:1rem; right:1rem; background:#0b1324; border:1px solid #1e293b; padding:.65rem .9rem .65rem 1rem; border-radius:.85rem; font-size:.72rem; letter-spacing:.06em; font-weight:600; backdrop-filter:blur(10px); box-shadow:0 6px 30px -8px rgba(14,165,233,.5); animation:popIn .45s cubic-bezier(.65,.05,.36,1); z-index:120; display:flex; align-items:center; gap:.85rem; max-width:320px; }
+.toast { position:fixed; top:1rem; right:1rem; background:#0b1324; border:1px solid #1e293b; padding:.65rem .9rem .65rem 1rem; border-radius:.85rem; font-size:.72rem; letter-spacing:.06em; font-weight:600; backdrop-filter:blur(10px); box-shadow:0 6px 30px -8px rgba(14,165,233,.5); animation:popIn .45s cubic-bezier(.65,.05,.36,1); z-index:120; display:flex; align-items:center; gap:.85rem; max-width:320px; opacity:1; transition:opacity .6s cubic-bezier(.65,.05,.36,1); }
+.toast.fade-out { opacity:0 !important; pointer-events:none; }
 .toast .t-msg { flex:1; }
 .t-close { background:transparent; border:none; color:#94a3b8; cursor:pointer; font-size:1rem; line-height:1; padding:.15rem .25rem; border-radius:.45rem; transition:background .3s, color .3s; }
 .t-close:hover,.t-close:focus-visible { background:#1e293b; color:#e2e8f0; }

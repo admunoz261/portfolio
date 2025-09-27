@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { ContactService, ContactPayload } from './contact.service';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { HttpClientModule } from '@angular/common/http';
@@ -24,6 +25,7 @@ interface ChannelItem {
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
+  constructor(private contactService: ContactService) {}
   // --- Form model & state ---
   model = signal<ContactModel>({ name: '', email: '', subject: '', motive: 'Proyecto', message: '', website: '' });
   state = signal<'idle'|'validating'|'sending'|'success'|'error'>('idle');
@@ -105,22 +107,27 @@ export class ContactComponent {
     evt.preventDefault();
     if (this.model().website) return; // honeypot
     if (!this.validateAll()) { this.state.set('idle'); return; }
-    const elapsed = performance.now() - this.startedAt;
     this.state.set('sending');
-    const wait = Math.max(0, this.minSubmitDelay - elapsed);
-    clearTimeout(this.sendingTimeout);
-    this.sendingTimeout = setTimeout(() => {
-      // Simulate success 90% chance
-      if (Math.random() < 0.9) {
+    const payload: ContactPayload = {
+      name: this.model().name,
+      email: this.model().email,
+      subject: this.model().subject,
+      motive: this.model().motive,
+      message: this.model().message
+    };
+    this.contactService.sendContact(payload).subscribe({
+      next: () => {
         this.state.set('success');
-  this.openToast('success','success',4200);
-        // Reset after short delay (keep success visible)
-        setTimeout(() => { this.resetForm(); }, 3500);
-      } else {
+        // Toast mejorado
+        this.openToast('¡Formulario enviado correctamente!','success',6500);
+        // Mensaje de éxito más duradero y sutil
+        setTimeout(() => { this.resetForm(); }, 6000);
+      },
+      error: () => {
         this.state.set('error');
-  this.openToast('error','error',5000);
+        this.openToast('Hubo un error al enviar','error',5000);
       }
-    }, wait);
+    });
   }
 
   retry() {
@@ -149,7 +156,16 @@ export class ContactComponent {
   openToast(msg:string, type:'success'|'info'|'error', autoHide=4000) {
     const current = this.toast();
     if (current?.timeout) clearTimeout(current.timeout);
-    const timeout = autoHide>0 ? setTimeout(()=>{ this.closeToast(); }, autoHide) : undefined;
+    const timeout = autoHide>0 ? setTimeout(()=>{
+      // Animación de salida sutil
+      const toastDiv = document.querySelector('.toast');
+      if (toastDiv) {
+        toastDiv.classList.add('fade-out');
+        setTimeout(()=>{ this.closeToast(); }, 600); // Espera animación
+      } else {
+        this.closeToast();
+      }
+    }, autoHide) : undefined;
     this.toast.set({ msg, type, ts: Date.now(), timeout });
   }
 

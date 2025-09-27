@@ -53,7 +53,7 @@
             <button type="button" class="retry-btn" *ngIf="state()==='error'" (click)="retry()">{{ 'contactSection.form.retry' | t }}</button>
           </div>
           <div class="status" aria-live="polite">
-            <p class="ok" *ngIf="state()==='success'">{{ 'contactSection.form.success' | t }}</p>
+            <p class="ok" *ngIf="state()==='success'" [class.show-success]="state()==='success'">{{ 'contactSection.form.success' | t }}</p>
             <p class="fail" *ngIf="state()==='error'">{{ 'contactSection.form.error' | t }}</p>
           </div>
         </form>
