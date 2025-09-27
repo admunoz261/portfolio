@@ -58,14 +58,13 @@ export class ContactComponent {
         return '';
       case 'subject':
         if (!value.trim()) return 'Requerido';
-        if (value.length < 4) return 'MuyCorto';
         return '';
       case 'motive':
         if (!value) return 'SeleccionaMotivo';
         return '';
       case 'message':
         if (!value.trim()) return 'Requerido';
-        if (value.trim().length < 20) return 'MinMensaje';
+        if (value.trim().length < 1) return 'MinMensaje';
         return '';
       default:
         return '';
@@ -77,16 +76,21 @@ export class ContactComponent {
   }
 
   fieldError(field: keyof ContactModel) {
-    const err = this.errors()[field];
-    return err || '';
+  const err = this.errors()[field];
+  // Solo mostrar 'Requerido' si el campo está vacío
+  if (err === 'Requerido') return err;
+  // Para otros errores, solo mostrar si el campo tiene contenido
+  if (this.model()[field] && err) return err;
+  return '';
   }
 
   onInput(field: keyof ContactModel, value: string) {
     const m = { ...this.model() }; (m as any)[field] = value; this.model.set(m);
-    if (this.touched()[field]) {
-      const e = this.validateField(field, value);
-      const errs = { ...this.errors() }; if (e) errs[field] = e; else delete errs[field]; this.errors.set(errs);
-    }
+    // Validar siempre al escribir para que desaparezca el error si ya es válido
+    const e = this.validateField(field, value);
+    const errs = { ...this.errors() };
+    if (e) errs[field] = e; else delete errs[field];
+    this.errors.set(errs);
   }
 
   private validateAll(): boolean {

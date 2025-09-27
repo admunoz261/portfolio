@@ -50,7 +50,6 @@
               <span class="spinner" *ngIf="state()==='sending'"></span>
               <span *ngIf="state()!=='sending'">{{ 'contactSection.form.send' | t }}</span>
             </button>
-            <button type="button" class="retry-btn" *ngIf="state()==='error'" (click)="retry()">{{ 'contactSection.form.retry' | t }}</button>
           </div>
           <div class="status" aria-live="polite">
             <p class="ok" *ngIf="state()==='success'" [class.show-success]="state()==='success'">{{ 'contactSection.form.success' | t }}</p>
