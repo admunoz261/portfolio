@@ -12,18 +12,18 @@
           <div class="field-group">
             <label for="name">{{ 'contactSection.form.name' | t }}</label>
             <input id="name" type="text" [value]="model().name" (input)="onInput('name',$any($event.target).value)" (blur)="markTouched('name')" [attr.aria-invalid]="!!fieldError('name')" [attr.aria-describedby]="fieldError('name') ? 'err-name' : null" />
-            <p class="err" *ngIf="fieldError('name')" id="err-name">{{ fieldError('name') }}</p>
+            <p class="err" *ngIf="fieldError('name')" id="err-name">{{ fieldError('name') | t }}</p>
           </div>
           <div class="field-row">
             <div class="field-group">
               <label for="email">{{ 'contactSection.form.email' | t }}</label>
               <input id="email" type="email" [value]="model().email" (input)="onInput('email',$any($event.target).value)" (blur)="markTouched('email')" [attr.aria-invalid]="!!fieldError('email')" [attr.aria-describedby]="fieldError('email') ? 'err-email' : null" />
-              <p class="err" *ngIf="fieldError('email')" id="err-email">{{ fieldError('email') }}</p>
+              <p class="err" *ngIf="fieldError('email')" id="err-email">{{ fieldError('email') | t }}</p>
             </div>
             <div class="field-group">
               <label for="subject">{{ 'contactSection.form.subject' | t }}</label>
               <input id="subject" type="text" [value]="model().subject" (input)="onInput('subject',$any($event.target).value)" (blur)="markTouched('subject')" [attr.aria-invalid]="!!fieldError('subject')" [attr.aria-describedby]="fieldError('subject') ? 'err-subject' : null" />
-              <p class="err" *ngIf="fieldError('subject')" id="err-subject">{{ fieldError('subject') }}</p>
+              <p class="err" *ngIf="fieldError('subject')" id="err-subject">{{ fieldError('subject') | t }}</p>
             </div>
           </div>
           <div class="field-group select-wrap">
@@ -31,14 +31,14 @@
             <select id="motive" [value]="model().motive" (change)="onInput('motive',$any($event.target).value)" (blur)="markTouched('motive')" [attr.aria-invalid]="!!fieldError('motive')" [attr.aria-describedby]="fieldError('motive') ? 'err-motive' : null">
               <option *ngFor="let m of motives" [value]="m">{{ ('contactSection.form.motives.' + m) | t }}</option>
             </select>
-            <p class="err" *ngIf="fieldError('motive')" id="err-motive">{{ fieldError('motive') }}</p>
+            <p class="err" *ngIf="fieldError('motive')" id="err-motive">{{ fieldError('motive') | t }}</p>
           </div>
           <div class="field-group">
             <label for="message">{{ 'contactSection.form.message' | t }}</label>
             <textarea id="message" rows="7" [value]="model().message" (input)="onInput('message',$any($event.target).value)" (blur)="markTouched('message')" [attr.aria-invalid]="!!fieldError('message')" [attr.aria-describedby]="fieldError('message') ? 'err-message' : null"></textarea>
             <div class="helper-row">
               <span class="count">{{ model().message.length }}/1200</span>
-              <p class="err" *ngIf="fieldError('message')" id="err-message">{{ fieldError('message') }}</p>
+              <p class="err" *ngIf="fieldError('message')" id="err-message">{{ fieldError('message') | t }}</p>
             </div>
           </div>
           <div class="honeypot" aria-hidden="true">

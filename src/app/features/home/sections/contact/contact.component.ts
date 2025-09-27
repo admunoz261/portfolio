@@ -49,22 +49,20 @@ export class ContactComponent {
     if (name === 'website') return '';
     switch (name) {
       case 'name':
-        if (!value.trim()) return 'Requerido';
-        if (value.trim().length < 2) return 'Min2';
+        if (!value.trim()) return 'contactSection.form.errors.Requerido';
         return '';
       case 'email':
-        if (!value.trim()) return 'Requerido';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value)) return 'EmailNoValido';
+        if (!value.trim()) return 'contactSection.form.errors.Requerido';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value)) return 'contactSection.form.errors.EmailNoValido';
         return '';
       case 'subject':
-        if (!value.trim()) return 'Requerido';
+        if (!value.trim()) return 'contactSection.form.errors.Requerido';
         return '';
       case 'motive':
-        if (!value) return 'SeleccionaMotivo';
+        if (!value) return 'contactSection.form.errors.SeleccionaMotivo';
         return '';
       case 'message':
-        if (!value.trim()) return 'Requerido';
-        if (value.trim().length < 1) return 'MinMensaje';
+        if (!value.trim()) return 'contactSection.form.errors.Requerido';
         return '';
       default:
         return '';
@@ -73,21 +71,41 @@ export class ContactComponent {
 
   markTouched(field: keyof ContactModel) {
     const t = { ...this.touched() }; t[field] = true; this.touched.set(t);
+    // Si el campo es email, validar y mostrar error si es incorrecto
+    if (field === 'email') {
+      const value = this.model().email;
+      const e = this.validateField('email', value);
+      const errs = { ...this.errors() };
+      if (e) errs['email'] = e; else delete errs['email'];
+      this.errors.set(errs);
+    }
   }
 
   fieldError(field: keyof ContactModel) {
   const err = this.errors()[field];
-  // Solo mostrar 'Requerido' si el campo está vacío
-  if (err === 'Requerido') return err;
-  // Para otros errores, solo mostrar si el campo tiene contenido
-  if (this.model()[field] && err) return err;
-  return '';
+  // Solo mostrar el error si existe
+  return err || '';
+
+
   }
 
   onInput(field: keyof ContactModel, value: string) {
     const m = { ...this.model() }; (m as any)[field] = value; this.model.set(m);
-    // Validar siempre al escribir para que desaparezca el error si ya es válido
-    const e = this.validateField(field, value);
+    // Solo validar email si está tocado (blur) o si no es el campo email
+    let e = '';
+    if (field === 'email') {
+      if (this.touched()['email']) {
+        e = this.validateField('email', value);
+      } else {
+        // Si no está tocado, limpiar error de email
+        const errs = { ...this.errors() };
+        delete errs['email'];
+        this.errors.set(errs);
+        return;
+      }
+    } else {
+      e = this.validateField(field, value);
+    }
     const errs = { ...this.errors() };
     if (e) errs[field] = e; else delete errs[field];
     this.errors.set(errs);
